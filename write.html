@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f3eb" />
+  <title>写一篇笔记 · Jeana</title>
+  <meta name="description" content="写下创作、校园和生活里的灵感，并导出为 Markdown 笔记。" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .writer-page { min-height: calc(100vh - 132px); padding: 66px 0 90px; }
+    .writer-wrap { max-width: 760px; }
+    .writer-head { margin-bottom: 30px; }
+    .writer-head .eyebrow { margin-bottom: 9px; }
+    .writer-head h1 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(30px, 5vw, 44px); font-weight: 500; }
+    .writer-head > p:last-child { color: var(--muted); font-size: 13px; }
+    .writer-form { display: grid; gap: 18px; padding: 30px; border: 1px solid var(--line); background: var(--paper-light); }
+    .writer-field { display: grid; gap: 7px; }
+    .writer-field label { color: var(--green); font-family: var(--mono); font-size: 10px; letter-spacing: .08em; }
+    .writer-field input, .writer-field select, .writer-field textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 0;
+      background: #fffefa; color: var(--ink); font: inherit; font-size: 13px;
+    }
+    .writer-field textarea { min-height: 230px; resize: vertical; line-height: 1.9; }
+    .writer-field :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .writer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .writer-submit { padding: 11px 20px; border: 0; background: var(--accent); color: white; font: inherit; font-size: 12px; cursor: pointer; }
+    .writer-submit:hover { background: #bd4e34; }
+    .writer-status { min-height: 24px; margin: 0; color: var(--muted); font-size: 11px; }
+    .download-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .download-links a { color: var(--green); font-size: 12px; }
+    .writer-howto { margin: 24px 0 0; padding: 20px 24px; background: #e9e9dc; color: #64685c; font-size: 12px; }
+    .writer-howto strong { color: var(--ink); }
+    .writer-howto ol { margin: 8px 0 0; padding-left: 20px; }
+    @media (max-width: 480px) { .writer-form { padding: 20px; } .writer-page { padding-top: 45px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html#top" aria-label="回到 Jeana 首页">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span>Jeana<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html#journal">作品</a>
+        <a href="index.html#notes">笔记</a>
+        <a href="index.html#guestbook">留言</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="writer-page">
+    <div class="container writer-wrap">
+      <div class="writer-head">
+        <p class="eyebrow">YOUR LITTLE NOTEBOOK</p>
+        <h1>把灵感，写下来。</h1>
+        <p>填写后会在本机下载 Markdown 笔记和更新后的笔记目录文件；提交到 GitHub 后，主页才会更新。这里不会把内容发送到服务器。</p>
+      </div>
+      <form class="writer-form" id="note-form">
+        <div class="writer-field">
+          <label for="note-title">笔记标题</label>
+          <input id="note-title" name="title" maxlength="100" required placeholder="例如：在校园里捡到的颜色" />
+        </div>
+        <div class="writer-field">
+          <label for="note-category">分类</label>
+          <select id="note-category" name="category">
+            <option>厦工艺笔记</option>
+            <option>创作过程</option>
+            <option>画室日常</option>
+            <option>色彩练习</option>
+            <option>生活观察</option>
+          </select>
+        </div>
+        <div class="writer-field">
+          <label for="note-excerpt">一句话摘要</label>
+          <input id="note-excerpt" name="excerpt" maxlength="180" required placeholder="给这篇笔记留一句小小的注释" />
+        </div>
+        <div class="writer-field">
+          <label for="note-content">正文</label>
+          <textarea id="note-content" name="content" required placeholder="记录你的观察、草图、颜色和灵感……"></textarea>
+        </div>
+        <div class="writer-actions">
+          <button class="writer-submit" type="submit">下载笔记文件 ↓</button>
+          <p class="writer-status" id="writer-status" aria-live="polite"></p>
+        </div>
+        <div class="download-links" id="download-links" hidden></div>
+      </form>
+      <div class="writer-howto">
+        <strong>怎样发布到博客？</strong>
+        <ol>
+          <li>点击下载，会得到一份 Markdown 笔记和更新后的 <code>notes.json</code>。</li>
+          <li>把 Markdown 文件放进仓库的 <code>notes/</code> 文件夹，并用新文件替换根目录的 <code>notes.json</code>。</li>
+          <li>提交更改到 <code>main</code>，等待 GitHub Pages 自动部署。</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <a class="brand" href="index.html#top"><span class="brand-mark" aria-hidden="true">J</span><span>Jeana<span class="brand-dot">.</span></span></a>
+      <p>每一页，都从一个念头开始。 <span>© 2026 Jeana</span></p>
+      <a class="back-top" href="index.html#notes">回到笔记 ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    var categoryFromUrl = new URLSearchParams(window.location.search).get('category');
+    var categorySelect = document.getElementById('note-category');
+    if (categoryFromUrl) {
+      Array.from(categorySelect.options).forEach(function (option) {
+        if (option.value === categoryFromUrl || option.text === categoryFromUrl) categorySelect.value = option.value;
+      });
+    }
+
+    document.getElementById('note-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var status = document.getElementById('writer-status');
+      var title = document.getElementById('note-title').value.trim();
+      var category = categorySelect.value;
+      var excerpt = document.getElementById('note-excerpt').value.trim();
+      var content = document.getElementById('note-content').value.trim();
+      var now = new Date();
+      var date = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+      var id = 'note-' + date + '-' + Math.random().toString(36).slice(2, 7);
+      var downloadLinks = document.getElementById('download-links');
+      downloadLinks.textContent = '';
+      downloadLinks.hidden = true;
+
+      fetch('notes.json')
+        .then(function (response) {
+          if (!response.ok) throw new Error('无法读取现有笔记列表：' + response.status);
+          return response.json();
+        })
+        .then(function (notes) {
+          if (!Array.isArray(notes)) throw new Error('notes.json 格式无效，请先修复笔记列表。');
+          var updatedNotes = notes.concat([{ id: id, title: title, category: category, date: date, excerpt: excerpt, content: content }]);
+          var markdown = [
+            '---',
+            'title: "' + title.replace(/"/g, '\\"') + '"',
+            'date: ' + date,
+            'category: "' + category + '"',
+            'excerpt: "' + excerpt.replace(/"/g, '\\"') + '"',
+            '---',
+            '',
+            content,
+            ''
+          ].join('\n');
+
+          createDownloadLink(downloadLinks, id + '.md', markdown, 'text/markdown;charset=utf-8');
+          createDownloadLink(downloadLinks, 'notes.json', JSON.stringify(updatedNotes, null, 2) + '\n', 'application/json;charset=utf-8');
+          downloadLinks.hidden = false;
+          status.textContent = '文件已准备好，请分别点击下面两个下载链接。';
+        })
+        .catch(function (error) {
+          status.textContent = '生成失败：' + error.message;
+          console.error(error);
+        });
+    });
+
+    function createDownloadLink(container, filename, contents, type) {
+      var url = URL.createObjectURL(new Blob([contents], { type: type }));
+      var link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.textContent = '下载 ' + filename;
+      container.appendChild(link);
+    }
+  </script>
+</body>
+</html>
